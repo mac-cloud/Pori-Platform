@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PORI DESIGN TOKENS
+   "Savannah Organic Modern" — editorial, earthy, field-journal, not a
+   generic travel-app blue-gradient template.
+
+   All color/type/radius decisions for the app live HERE. Components consume
+   these via Tailwind utilities (bg-brand-green, font-serif, rounded-3xl,
+   etc). Never hardcode a hex value in a component file.
+   ========================================================================== */
+
+@theme inline {
+  /* ---- Brand palette -------------------------------------------------- */
+  --color-brand-green: #2d4739;
+  --color-brand-green-hover: #1f3229;
+  --color-brand-gold: #c5a059;
+  --color-brand-gold-hover: #b28e48;
+  --color-brand-earth: #7d5a50;
+
+  --color-bone: #f9f7f2;
+  --color-bone-alt: #f2eee5;
+  --color-ink: #1c1a17;
+
+  /* ---- Semantic tokens (oklch, shadcn-compatible) ---------------------- */
+  --color-background: oklch(98% 0.006 95);
+  --color-foreground: oklch(20% 0.02 60);
+
+  --color-primary: oklch(33% 0.045 152);
+  --color-primary-foreground: oklch(98% 0.006 95);
+
+  --color-secondary: oklch(95% 0.01 80);
+  --color-secondary-foreground: oklch(20% 0.02 60);
+
+  --color-accent: oklch(74% 0.09 85);
+  --color-accent-foreground: oklch(20% 0.02 60);
+
+  --color-muted: oklch(94% 0.008 80);
+  --color-muted-foreground: oklch(45% 0.02 60);
+
+  --color-destructive: oklch(58% 0.22 27);
+  --color-destructive-foreground: oklch(98% 0.006 95);
+
+  --color-border: oklch(89% 0.01 80);
+  --color-input: oklch(89% 0.01 80);
+  --color-ring: var(--color-brand-gold);
+
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(20% 0.02 60);
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Radius ------------------------------------------------------------ */
+  --radius-card: 1.5rem; /* rounded-3xl — cards */
+  --radius-input: 1rem; /* rounded-xl — inputs */
+  --radius-pill: 9999px; /* rounded-full — buttons, chips */
+}
+
+/* Dark-mode variants exist in shadcn convention but the app ships light-only
+   per spec — intentionally no .dark overrides are defined. */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  /* Signature micro-label treatment used across category chips, meta rows */
+  .micro-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: var(--color-brand-gold);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Warm shadow ramp — never harsh black, per spec */
+  .shadow-warm-sm {
+    box-shadow: 0 1px 2px 0 rgb(41 37 32 / 0.06), 0 1px 3px 0 rgb(41 37 32 / 0.04);
+  }
+  .shadow-warm-xl {
+    box-shadow: 0 20px 40px -12px rgb(41 37 32 / 0.18);
+  }
+}
